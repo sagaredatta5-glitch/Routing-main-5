@@ -1,0 +1,33 @@
+
+
+<div class="fair">
+    <figure class="banner"
+    [ngStyle]="{
+        'background-image': 'linear-gradient(0deg, #000 10%, transparent), url(' +fairobj.bannerUrl+')'
+    }"
+    >
+
+
+        <figcaption>
+            <h1 class="m-0">{{fairobj.fairName}}</h1>
+    <div class="typeanddate">
+        <p class="m-0">
+            Event Type : {{fairobj.type}}
+        </p>
+        <p class="m-0">
+           Date : {{(fairobj.startDate *1000) | date}}
+        </p>
+    </div>
+        </figcaption>
+    </figure>
+    <div class="p-4">
+        <p [innerHTML]="fairobj.candidateDescription">
+
+        </p>
+        <p [innerHTML]="fairobj.schoolDescription">
+
+        </p>
+
+    </div>
+</div>
+

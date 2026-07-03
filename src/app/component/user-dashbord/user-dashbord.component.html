@@ -1,0 +1,35 @@
+
+
+<div class="row mt-3">
+    <div class="col-12 text-right">
+        <button 
+        routerLink="adduser"
+        class="btn btn-primary">Add Users</button>
+    </div>
+
+    <div class="col-md-4 mt-4">
+        <mat-card>
+    <ul class="list-group">
+        <li
+        routerLinkActive="active"
+         class="list-group-item d-flex justify-content-between" 
+        [routerLink]="[user.userId]"
+        *ngFor="let user of usersarry">
+            {{user.userName}}
+            <small class="badge"
+            [ngClass]="{
+            'badge-success' : user.isActive,
+            'badge-danger' : !user.isActive
+          }"
+            >
+                {{user.isActive ? 'Active' : 'In-Active'}}
+            </small>
+           
+        </li>
+       </ul>
+         </mat-card>
+    </div>
+    <div class="col-md-8">
+        <router-outlet> </router-outlet>
+    </div>
+</div>
